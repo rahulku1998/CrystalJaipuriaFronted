@@ -25,5 +25,9 @@ dist-ssr
 .env
 service-account.json
 service-account*.json
+pinterest-credentials.json
+pinterest-tokens.json
+pinterest-pins/
+pinterest-posted.json
 
 .vercel
