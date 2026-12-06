@@ -314,8 +314,8 @@ Hello Crystal Jaipuria, I have a query regarding this product.
       // 2. Try DB fetch by ID if slug is MongoDB ID
       if (!data) {
         try {
-          const idRes = await API.get(`/products/${cleanSlug}`);
-          const idData = idRes.data?.product || (idRes.data?.name ? idRes.data : null);
+          const idRes = /^[a-f0-9]{24}$/i.test(cleanSlug) ? await API.get(`/products/${cleanSlug}`) : null;
+          const idData = idRes?.data?.product || (idRes?.data?.name ? idRes.data : null);
           if (idData && (idData.name || idData._id)) {
             data = idData;
           }

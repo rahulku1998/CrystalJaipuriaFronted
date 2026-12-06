@@ -87,23 +87,21 @@ const SEO = ({
 
       // Dynamic High-Priority LCP Image Preload for Mobile & Desktop
       const existingPreload = document.getElementById("lcp-image-preload");
-      if (type === "product") {
-        const productSlug = canonical?.includes("/product/") ? canonical.split("/product/")[1]?.replace(/\/$/, "") : "";
-        const preloadImg = productSlug ? `/images/${productSlug}.webp` : "/Gemstone.webp";
-
-        if (preloadImg) {
-          let preloadTag = existingPreload;
-          if (!preloadTag) {
-            preloadTag = document.createElement("link");
-            preloadTag.id = "lcp-image-preload";
-            preloadTag.rel = "preload";
-            preloadTag.as = "image";
-            preloadTag.setAttribute("fetchpriority", "high");
-            document.head?.appendChild(preloadTag);
-          }
+      const preloadImg =
+        type === "product" && image && !image.endsWith("/logo.png") && (image.startsWith("http") || image.startsWith("/"))
+          ? image
+          : "";
+      if (preloadImg) {
+        if (existingPreload) {
+          existingPreload.href = preloadImg;
+        } else {
+          const preloadTag = document.createElement("link");
+          preloadTag.id = "lcp-image-preload";
+          preloadTag.rel = "preload";
+          preloadTag.as = "image";
           preloadTag.href = preloadImg;
-        } else if (existingPreload) {
-          existingPreload.remove();
+          preloadTag.setAttribute("fetchpriority", "high");
+          document.head?.appendChild(preloadTag);
         }
       } else if (existingPreload) {
         existingPreload.remove();
