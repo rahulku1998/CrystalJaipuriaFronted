@@ -95,11 +95,22 @@ const ProductCategoryRedirect = () => {
   return <Navigate to={slug ? `/${slug}` : "/shop"} replace />;
 };
 
+const AdminTitleGuard = () => {
+  const { pathname } = useLocation();
+  React.useEffect(() => {
+    if (pathname.startsWith("/admin")) {
+      document.title = "Admin Panel | Crystal Jaipuria";
+    }
+  }, [pathname]);
+  return null;
+};
+
 function App() {
 
   return (
     <>
       <LegacyQueryCleaner />
+      <AdminTitleGuard />
       <ScrollTop />
       <Navbar />
        
