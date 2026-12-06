@@ -156,11 +156,85 @@
     <priority>0.80</priority>
   </url>
 
-  <!-- Dynamic Product Pages (124 Live Products) -->
+  <!-- Dynamic Product Pages (126 Live Products) -->
+  <url>
+    <loc>https://www.crystaljaipuria.com/product/natural-emerald-green-stone-shivling-for-jalabhishek-home-temple</loc>
+    <image:image>
+      <image:loc>https://res.cloudinary.com/dd6akzezt/image/upload/v1796547920/products/i3p7rutdudfuvqsdd5km.webp</image:loc>
+      <image:title>Natural Emerald Green Stone Shivling for Jalabhishek &amp; Home Temple | Crystal Jaipuria</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://www.crystaljaipuria.com/images/natural-emerald-green-stone-shivling-for-jalabhishek-home-temple-2.webp</image:loc>
+      <image:title>Natural Emerald Green Stone Shivling for Jalabhishek &amp; Home Temple - View 2 | Crystal Jaipuria</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://www.crystaljaipuria.com/images/natural-emerald-green-stone-shivling-for-jalabhishek-home-temple-3.webp</image:loc>
+      <image:title>Natural Emerald Green Stone Shivling for Jalabhishek &amp; Home Temple - View 3 | Crystal Jaipuria</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://www.crystaljaipuria.com/images/natural-emerald-green-stone-shivling-for-jalabhishek-home-temple-4.webp</image:loc>
+      <image:title>Natural Emerald Green Stone Shivling for Jalabhishek &amp; Home Temple - View 4 | Crystal Jaipuria</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://res.cloudinary.com/dd6akzezt/image/upload/v1796547922/products/qaidmsjadrhcg8z4kgwb.webp</image:loc>
+      <image:title>Natural Emerald Green Stone Shivling for Jalabhishek &amp; Home Temple - View 5 | Crystal Jaipuria</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://res.cloudinary.com/dd6akzezt/image/upload/v1796547922/products/npmgegkdzaltzvvglzrd.webp</image:loc>
+      <image:title>Natural Emerald Green Stone Shivling for Jalabhishek &amp; Home Temple - View 6 | Crystal Jaipuria</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://res.cloudinary.com/dd6akzezt/image/upload/v1796547924/products/cmnsllgzmaiz9znfutvg.webp</image:loc>
+      <image:title>Natural Emerald Green Stone Shivling for Jalabhishek &amp; Home Temple - View 7 | Crystal Jaipuria</image:title>
+    </image:image>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.crystaljaipuria.com/product/natural-ruby-panchmukhi-ganesha-carving</loc>
+    <image:image>
+      <image:loc>https://res.cloudinary.com/dd6akzezt/image/upload/v1796547898/products/wsmssot62jcm76edej4f.webp</image:loc>
+      <image:title>Natural Ruby Panchmukhi Ganesha Carving | Crystal Jaipuria</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://www.crystaljaipuria.com/images/natural-ruby-panchmukhi-ganesha-carving-2.webp</image:loc>
+      <image:title>Natural Ruby Panchmukhi Ganesha Carving - View 2 | Crystal Jaipuria</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://www.crystaljaipuria.com/images/natural-ruby-panchmukhi-ganesha-carving-3.webp</image:loc>
+      <image:title>Natural Ruby Panchmukhi Ganesha Carving - View 3 | Crystal Jaipuria</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://www.crystaljaipuria.com/images/natural-ruby-panchmukhi-ganesha-carving-4.webp</image:loc>
+      <image:title>Natural Ruby Panchmukhi Ganesha Carving - View 4 | Crystal Jaipuria</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://www.crystaljaipuria.com/images/natural-ruby-panchmukhi-ganesha-carving-5.webp</image:loc>
+      <image:title>Natural Ruby Panchmukhi Ganesha Carving - View 5 | Crystal Jaipuria</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://res.cloudinary.com/dd6akzezt/image/upload/v1796547899/products/dkm8cuxhmawkqsme1osl.webp</image:loc>
+      <image:title>Natural Ruby Panchmukhi Ganesha Carving - View 6 | Crystal Jaipuria</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://res.cloudinary.com/dd6akzezt/image/upload/v1796547900/products/jnyrsai0lenrda0iglp5.webp</image:loc>
+      <image:title>Natural Ruby Panchmukhi Ganesha Carving - View 7 | Crystal Jaipuria</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://res.cloudinary.com/dd6akzezt/image/upload/v1796547901/products/ckpiffy5sscpmt9hjqeo.webp</image:loc>
+      <image:title>Natural Ruby Panchmukhi Ganesha Carving - View 8 | Crystal Jaipuria</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://res.cloudinary.com/dd6akzezt/image/upload/v1796547903/products/gxyupnin8y68stipwzsl.png</image:loc>
+      <image:title>Natural Ruby Panchmukhi Ganesha Carving - View 9 | Crystal Jaipuria</image:title>
+    </image:image>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
   <url>
     <loc>https://www.crystaljaipuria.com/product/natural-australian-jade-chrysoprase-ganesha-statue-with-arch</loc>
     <image:image>
-      <image:loc>https://res.cloudinary.com/dd6akzezt/image/upload/v1796547382/products/pl5nw3stnkyw6fu2oll8.webp</image:loc>
+      <image:loc>https://res.cloudinary.com/dd6akzezt/image/upload/v1796547680/products/yj6jljpzqdj65bfp6nqk.webp</image:loc>
       <image:title>Natural Australian Jade Chrysoprase Ganesha Statue with Arch | Crystal Jaipuria</image:title>
     </image:image>
     <image:image>
@@ -180,20 +254,16 @@
       <image:title>Natural Australian Jade Chrysoprase Ganesha Statue with Arch - View 5 | Crystal Jaipuria</image:title>
     </image:image>
     <image:image>
-      <image:loc>https://res.cloudinary.com/dd6akzezt/image/upload/v1796547384/products/rari10aiefalprsiirpi.webp</image:loc>
+      <image:loc>https://res.cloudinary.com/dd6akzezt/image/upload/v1796547681/products/plcq6qkrqc1k55egsvon.webp</image:loc>
       <image:title>Natural Australian Jade Chrysoprase Ganesha Statue with Arch - View 6 | Crystal Jaipuria</image:title>
     </image:image>
     <image:image>
-      <image:loc>https://res.cloudinary.com/dd6akzezt/image/upload/v1796547384/products/kqcqaq475dwzfxat1opr.webp</image:loc>
+      <image:loc>https://res.cloudinary.com/dd6akzezt/image/upload/v1796547682/products/b0pmh8a1yeem2qcircuc.webp</image:loc>
       <image:title>Natural Australian Jade Chrysoprase Ganesha Statue with Arch - View 7 | Crystal Jaipuria</image:title>
     </image:image>
     <image:image>
-      <image:loc>https://res.cloudinary.com/dd6akzezt/image/upload/v1796547385/products/fuqayo8dmqtmqvn9ajgl.webp</image:loc>
+      <image:loc>https://res.cloudinary.com/dd6akzezt/image/upload/v1796547683/products/jhtoc3rkbsjnfxtf2w0f.webp</image:loc>
       <image:title>Natural Australian Jade Chrysoprase Ganesha Statue with Arch - View 8 | Crystal Jaipuria</image:title>
-    </image:image>
-    <image:image>
-      <image:loc>https://res.cloudinary.com/dd6akzezt/image/upload/v1796547387/products/mqpxke3kws3ffalz3c6s.png</image:loc>
-      <image:title>Natural Australian Jade Chrysoprase Ganesha Statue with Arch - View 9 | Crystal Jaipuria</image:title>
     </image:image>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>

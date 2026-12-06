@@ -327,7 +327,7 @@ Hello Crystal Jaipuria, I have a query regarding this product.
       // 3. Fallback to full products catalog search
       if (!data) {
         try {
-          const allRes = await API.get("/products");
+          const allRes = await API.get("/products", { skipCache: true });
           const allProds = allRes.data?.products || allRes.data || [];
           const found = allProds.find(
             (p) =>
@@ -349,7 +349,7 @@ Hello Crystal Jaipuria, I have a query regarding this product.
         const leg = getLegacyProductBySlug(cleanSlug);
         if (leg) {
           try {
-            const allRes = await API.get("/products");
+            const allRes = await API.get("/products", { skipCache: true });
             const allProds = allRes.data?.products || allRes.data || [];
             const norm = (s) => (s || "").toLowerCase().replace(/[^a-z0-9]/g, "");
             const liveMatch = allProds.find((p) => norm(p.name) === norm(leg.name));
