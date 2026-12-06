@@ -37,6 +37,7 @@ const EditProduct = () => {
   const [showAiModal, setShowAiModal] = useState(false);
   const [showH1Modal, setShowH1Modal] = useState(false);
   const [generatingDetail, setGeneratingDetail] = useState(false);
+  const [isFallbackOnly, setIsFallbackOnly] = useState(false);
 
   const [form, setForm] = useState({
     name: "",
@@ -152,6 +153,7 @@ const EditProduct = () => {
       setLoading(true);
 
       let p = null;
+      let fromFallback = false;
       try {
         const res = await API.get(`/products/${id}`);
         p = res.data?.product;
@@ -161,7 +163,9 @@ const EditProduct = () => {
 
       if (!p) {
         p = FALLBACK_PRODUCTS.find((fp) => fp._id === id || fp.slug === id);
+        if (p) fromFallback = true;
       }
+      setIsFallbackOnly(fromFallback);
 
       if (!p) {
         alert("Product not found");
@@ -424,24 +428,26 @@ const EditProduct = () => {
       const hasNewImages = gallery.some((item) => item.type === "new");
       const currentUrls = gallery.map((item) => item.url);
       const galleryChanged =
+        isFallbackOnly ||
         hasNewImages ||
         currentUrls.length !== initialGalleryUrls.length ||
         currentUrls.some((url, idx) => url !== initialGalleryUrls[idx]);
 
-      if (galleryChanged) {
-        // User modified images or order: convert all gallery items into Files in the exact user sequence.
-        // This guarantees:
-        // 1. Existing images are preserved when adding new images.
-        // 2. Newly added or reordered image at #1 becomes the true main featured image.
-        // 3. Any shuffle order is 100% saved in the database.
-        for (let idx = 0; idx < gallery.length; idx++) {
-          const item = gallery[idx];
-          const ext = "webp";
-          const cleanFileName = idx === 0 ? `${seoImageSlug}.${ext}` : `${seoImageSlug}-${idx + 1}.${ext}`;
+      const getExtFromMime = (type = "") => {
+        if (type.includes("png")) return "png";
+        if (type.includes("webp")) return "webp";
+        return "jpg";
+      };
 
+      const appendGalleryFiles = async (targetFormData) => {
+        const cappedGallery = gallery.slice(0, 5);
+        for (let idx = 0; idx < cappedGallery.length; idx++) {
+          const item = cappedGallery[idx];
           if (item.type === "new" && item.file) {
-            const compressed = await compressImageForUpload(item.file);
-            formData.append("images", compressed, cleanFileName);
+            const compressed = await compressImageForUpload(item.file, 1400, 0.85);
+            const ext = getExtFromMime(compressed.type || item.file.type);
+            const cleanFileName = idx === 0 ? `${seoImageSlug}.${ext}` : `${seoImageSlug}-${idx + 1}.${ext}`;
+            targetFormData.append("images", compressed, cleanFileName);
           } else if (item.type === "existing") {
             try {
               const imgUrl = typeof item.raw === "string" ? item.raw : (item.raw?.url || item.url);
@@ -449,9 +455,12 @@ const EditProduct = () => {
                 const res = await fetch(imgUrl);
                 if (res.ok) {
                   const blob = await res.blob();
-                  const file = new File([blob], cleanFileName, { type: blob.type || "image/webp" });
-                  const compressed = await compressImageForUpload(file);
-                  formData.append("images", compressed, cleanFileName);
+                  const origExt = getExtFromMime(blob.type);
+                  const rawFile = new File([blob], `img-${idx}.${origExt}`, { type: blob.type || "image/webp" });
+                  const compressed = await compressImageForUpload(rawFile, 1400, 0.85);
+                  const ext = getExtFromMime(compressed.type || blob.type);
+                  const cleanFileName = idx === 0 ? `${seoImageSlug}.${ext}` : `${seoImageSlug}-${idx + 1}.${ext}`;
+                  targetFormData.append("images", compressed, cleanFileName);
                 }
               }
             } catch (fetchErr) {
@@ -459,6 +468,10 @@ const EditProduct = () => {
             }
           }
         }
+      };
+
+      if (galleryChanged) {
+        await appendGalleryFiles(formData);
       }
 
       // Always pass existing images in their exact reordered sequence
@@ -467,7 +480,27 @@ const EditProduct = () => {
         .map((item) => item.raw);
       formData.append("existingImages", JSON.stringify(orderedExisting));
 
-      await API.put(`/products/${id}`, formData);
+      if (isFallbackOnly) {
+        // Fallback-only product does not exist in MongoDB yet: create it via POST /products
+        if (!formData.get("price")) formData.set("price", "999");
+        if (!formData.get("stock")) formData.set("stock", "10");
+        await API.post("/products", formData);
+      } else {
+        try {
+          await API.put(`/products/${id}`, formData);
+        } catch (putErr) {
+          if (putErr.response?.status === 404) {
+            if (!galleryChanged) {
+              await appendGalleryFiles(formData);
+            }
+            if (!formData.get("price")) formData.set("price", "999");
+            if (!formData.get("stock")) formData.set("stock", "10");
+            await API.post("/products", formData);
+          } else {
+            throw putErr;
+          }
+        }
+      }
 
       alert("Product & SEO Meta Updated Successfully!");
       navigate("/admin-vijay/dashboard");
@@ -478,12 +511,11 @@ const EditProduct = () => {
         err.response?.data?.error ||
         err.message ||
         "Update failed";
-      alert(`Failed to update product: ${errMsg}`);
+      alert(`Update failed: ${errMsg}`);
     } finally {
       setSubmitting(false);
     }
   };
-  
 
   if (loading) {
     return <h3 style={{ textAlign: "center" }}>Loading...</h3>;
