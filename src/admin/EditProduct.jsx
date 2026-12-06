@@ -7,7 +7,7 @@ import {
   packProductMetadata,
   unpackProductMetadata,
 } from "../utils/productMetadata";
-import { formatAdditionalInfo } from "../utils/productStandardizer";
+import { formatAdditionalInfo, getStandardizedProduct } from "../utils/productStandardizer";
 import { detectCategoryAndSubCategory } from "../utils/categoryResolver";
 import { compressImageForUpload } from "../utils/imageOptimizer";
 import {
@@ -145,6 +145,8 @@ const EditProduct = () => {
         return;
       }
 
+      p = getStandardizedProduct(p);
+
       // Unpack embedded metadata (FAQs, Super Meta Title & Description)
       const unpacked = unpackProductMetadata(p);
       const cleanAdditionalInfo = unpacked.cleanAdditionalInfo || p.additionalInfo || "";
@@ -178,11 +180,13 @@ const EditProduct = () => {
       }));
       setGallery(initialGallery);
       setInitialGalleryUrls(initialGallery.map((item) => item.url));
-      setMetaTitle(unpacked.metaTitle || "");
-      setMetaDescription(unpacked.metaDescription || "");
+      setMetaTitle(unpacked.metaTitle || p.metaTitle || "");
+      setMetaDescription(unpacked.metaDescription || p.metaDescription || "");
 
       if (unpacked.faqs && unpacked.faqs.length > 0) {
         setFaqs(unpacked.faqs);
+      } else if (Array.isArray(p.faqs) && p.faqs.length > 0) {
+        setFaqs(p.faqs);
       } else {
         setFaqs([{ question: "", answer: "" }]);
       }
@@ -405,6 +409,15 @@ const EditProduct = () => {
         .filter((item) => item.type === "existing")
         .map((item) => item.raw);
       formData.append("existingImages", JSON.stringify(orderedExisting));
+
+      if (!formData.get("description")) {
+        const fallbackDesc = form.detail || `<p>${form.name || "Handcrafted Gemstone Statue"} by Crystal Jaipuria, Jaipur.</p>`;
+        formData.set("description", fallbackDesc);
+      }
+      if (!formData.get("detail")) {
+        const plainDetail = String(formData.get("description") || form.name || "").replace(/<[^>]+>/g, " ").replace(/\s+/g, " ").trim().slice(0, 400);
+        formData.set("detail", plainDetail);
+      }
 
       if (isFallbackOnly) {
         // Fallback-only product does not exist in MongoDB yet: create it via POST /products
