@@ -233,33 +233,9 @@ const Shop = () => {
               </p>
             </div>
 
-            <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-2.5 w-full md:w-auto">
-              {/* SORT DROPDOWN */}
-              <div className="relative shrink-0 flex items-center">
-                <label htmlFor="shop-sort-select" className="sr-only">
-                  Sort products
-                </label>
-                <div className="w-full relative">
-                  <select
-                    id="shop-sort-select"
-                    value={sortBy}
-                    onChange={(e) => {
-                      setSortBy(e.target.value);
-                      setPage(1);
-                    }}
-                    className="w-full sm:w-auto pl-3 pr-8 py-3 rounded-xl border border-stone-300 bg-white text-stone-700 text-xs sm:text-sm font-semibold shadow-xs outline-none focus:ring-2 focus:ring-amber-500 focus:border-amber-500 cursor-pointer appearance-none transition-all"
-                  >
-                    <option value="latest">Sort by: Latest Arrivals (Newest First)</option>
-                    <option value="price-low">Price: Low to High</option>
-                    <option value="price-high">Price: High to Low</option>
-                    <option value="name">Product Name: A to Z</option>
-                  </select>
-                  <FaSortAmountDown className="absolute right-3 top-1/2 -translate-y-1/2 text-stone-400 pointer-events-none text-xs" />
-                </div>
-              </div>
-
+            <div className="flex items-center gap-2 w-full md:w-auto">
               {/* SEARCH BAR */}
-              <div className="w-full sm:w-[260px] lg:w-[320px] relative">
+              <div className="flex-1 sm:w-[260px] lg:w-[320px] relative">
                 <input
                   type="text"
                   placeholder="Search Ruby, Jade, Shivling, Ganesha..."
@@ -268,90 +244,49 @@ const Shop = () => {
                     setSearch(event.target.value);
                     setPage(1);
                   }}
-                  className="w-full px-4 py-3 pr-12 rounded-xl border border-stone-300 bg-white shadow-xs outline-none focus:ring-2 focus:ring-amber-500 focus:border-amber-500 text-xs sm:text-sm transition-all"
+                  className="w-full px-4 py-3 pr-11 rounded-xl border border-stone-300 bg-white shadow-xs outline-none focus:ring-2 focus:ring-amber-500 focus:border-amber-500 text-xs sm:text-sm transition-all"
                 />
-                <FaSearch className="absolute right-4 top-1/2 -translate-y-1/2 text-stone-400" />
+                <FaSearch className="absolute right-3.5 top-1/2 -translate-y-1/2 text-stone-400 pointer-events-none" />
+              </div>
+
+              {/* COMPACT SORT ICON BUTTON */}
+              <div
+                className="relative shrink-0 w-11 h-11 rounded-xl border border-stone-300 bg-white hover:bg-stone-50 shadow-xs flex items-center justify-center text-stone-700 transition-all cursor-pointer"
+                title={`Sort: ${
+                  sortBy === "latest"
+                    ? "Latest Arrivals"
+                    : sortBy === "price-low"
+                    ? "Price: Low to High"
+                    : sortBy === "price-high"
+                    ? "Price: High to Low"
+                    : "Name: A to Z"
+                }`}
+              >
+                <FaSortAmountDown className={`text-base pointer-events-none ${sortBy !== "latest" ? "text-amber-700" : "text-stone-600"}`} />
+                {sortBy !== "latest" && (
+                  <span className="absolute top-1.5 right-1.5 w-2 h-2 rounded-full bg-amber-600 pointer-events-none" />
+                )}
+                <label htmlFor="shop-sort-select" className="sr-only">
+                  Sort products
+                </label>
+                <select
+                  id="shop-sort-select"
+                  aria-label="Sort products"
+                  value={sortBy}
+                  onChange={(e) => {
+                    setSortBy(e.target.value);
+                    setPage(1);
+                  }}
+                  className="absolute inset-0 w-full h-full opacity-0 cursor-pointer"
+                >
+                  <option value="latest">Latest Arrivals (Newest First)</option>
+                  <option value="price-low">Price: Low to High</option>
+                  <option value="price-high">Price: High to Low</option>
+                  <option value="name">Product Name: A to Z</option>
+                </select>
               </div>
             </div>
           </div>
-
-          {/* VISUAL CATEGORIES SHOWCASE CARDS */}
-          <section aria-label="Product Categories" className="mb-8">
-            <div className="flex items-center justify-between mb-3.5">
-              <div className="flex items-center gap-2">
-                <span className="w-2.5 h-2.5 rounded-full bg-amber-600"></span>
-                <h2 className="text-sm sm:text-base font-bold text-stone-800 tracking-tight">
-                  Explore by Category
-                </h2>
-              </div>
-              {selectedCategory !== "all" && (
-                <button
-                  type="button"
-                  onClick={() => handleSelectCategory("all")}
-                  className="text-xs font-semibold text-amber-700 hover:text-amber-900 flex items-center gap-1 cursor-pointer transition-colors"
-                >
-                  <FaTimes className="text-[10px]" /> Clear Filter
-                </button>
-              )}
-            </div>
-
-            <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3 sm:gap-4">
-              {SHOP_CATEGORIES.map((cat) => {
-                const isSelected = selectedCategory === cat.slug;
-                const count = getCategoryCount(cat.slug);
-
-                return (
-                  <div
-                    key={cat.slug}
-                    onClick={() => handleSelectCategory(cat.slug)}
-                    className={`group relative bg-white rounded-2xl p-3 sm:p-3.5 border transition-all duration-300 cursor-pointer flex flex-col justify-between overflow-hidden ${
-                      isSelected
-                        ? "border-amber-600 ring-2 ring-amber-500/40 bg-amber-50/40 shadow-md scale-[1.02]"
-                        : "border-stone-200/80 hover:border-amber-300 hover:shadow-md hover:-translate-y-0.5"
-                    }`}
-                  >
-                    <div>
-                      {/* Image Thumbnail with zoom effect */}
-                      <div className="aspect-square w-full rounded-xl bg-stone-50 overflow-hidden mb-2.5 border border-stone-100 flex items-center justify-center p-2 relative">
-                        <img
-                          src={cat.image}
-                          alt={cat.name}
-                          loading="lazy"
-                          className="w-full h-full object-contain group-hover:scale-105 transition-transform duration-300"
-                        />
-                        <span className="absolute top-2 right-2 text-xs bg-white/90 backdrop-blur-xs font-bold text-stone-700 px-2 py-0.5 rounded-full border border-stone-200 shadow-2xs">
-                          {count}
-                        </span>
-                      </div>
-
-                      {/* Title & Tagline */}
-                      <h3 className="font-bold text-xs sm:text-sm text-stone-900 line-clamp-1 group-hover:text-amber-800 transition-colors">
-                        {cat.name}
-                      </h3>
-                      <p className="text-[11px] text-stone-500 line-clamp-2 mt-0.5 leading-snug">
-                        {cat.tagline}
-                      </p>
-                    </div>
-
-                    {/* Bottom Action Indicator */}
-                    <div className="mt-3 pt-2.5 border-t border-stone-100 flex items-center justify-between text-[11px] font-semibold">
-                      <span className={isSelected ? "text-amber-800 font-bold" : "text-stone-500 group-hover:text-amber-700"}>
-                        {isSelected ? "Active Filter ✓" : "Filter Products"}
-                      </span>
-                      <Link
-                        to={cat.href}
-                        onClick={(e) => e.stopPropagation()}
-                        className="text-stone-400 hover:text-amber-800 transition-colors"
-                        title={`View ${cat.name} page`}
-                      >
-                        <FaArrowRight className="text-[10px]" />
-                      </Link>
-                    </div>
-                  </div>
-                );
-              })}
-            </div>
-          </section>
 
           {/* CATEGORY FILTER CHIPS BAR */}
           <div className="flex items-center gap-2 overflow-x-auto pb-2 mb-6 scrollbar-none">
