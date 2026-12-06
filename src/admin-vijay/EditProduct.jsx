@@ -11,7 +11,7 @@ import {
   generateSuperMetaTags,
   getVedicVastuForProduct,
 } from "../utils/productMetadata";
-import { formatAdditionalInfo, getStandardizedProduct } from "../utils/productStandardizer";
+import { formatAdditionalInfo, getStandardizedProduct, isSameCatalogProduct } from "../utils/productStandardizer";
 import { generateShortDetail, estimateProductSpecs } from "../utils/aiGenerator";
 import { compressImageForUpload } from "../utils/imageOptimizer";
 import { detectCategoryAndSubCategory } from "../utils/categoryResolver";
@@ -168,11 +168,7 @@ const EditProduct = () => {
           try {
             const allRes = await API.get("/products");
             const allProds = allRes.data?.products || [];
-            const dbMatch = allProds.find(
-              (dp) =>
-                (fbMatch.slug && dp.slug === fbMatch.slug) ||
-                (fbMatch.name && dp.name && dp.name.toLowerCase().trim() === fbMatch.name.toLowerCase().trim())
-            );
+            const dbMatch = allProds.find((dp) => isSameCatalogProduct(dp, fbMatch));
             if (dbMatch) {
               p = dbMatch;
               fromFallback = false;

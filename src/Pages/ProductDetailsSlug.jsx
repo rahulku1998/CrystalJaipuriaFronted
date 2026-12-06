@@ -4,7 +4,7 @@ import API from "../api/axios";
 import { formatPrice, formatPricePerUnit } from "../utils/price";
 import { getProductImageUrl } from "../utils/imageOptimizer";
 import { unpackProductMetadata, getVedicVastuForProduct } from "../utils/productMetadata";
-import { getStandardizedProduct, getSacredShloka, STANDARDIZED_SPECS } from "../utils/productStandardizer";
+import { getStandardizedProduct, getSacredShloka, STANDARDIZED_SPECS, isSameCatalogProduct } from "../utils/productStandardizer";
 import { getLegacyProductBySlug, resolveProductSlug } from "../utils/legacyProducts";
 import { FALLBACK_PRODUCTS } from "../data/fallbackData";
 import { applySmartInterlinking } from "../utils/internalLinker";
@@ -334,7 +334,7 @@ Hello Crystal Jaipuria, I have a query regarding this product.
               (p.slug && p.slug.toLowerCase() === cleanSlug) ||
               p._id === cleanSlug ||
               (p.name && p.name.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "") === cleanSlug) ||
-              (fallbackProduct?.name && p.name && p.name.toLowerCase().trim() === fallbackProduct.name.toLowerCase().trim())
+              (fallbackProduct && isSameCatalogProduct(p, fallbackProduct))
           );
           if (found) {
             data = found;

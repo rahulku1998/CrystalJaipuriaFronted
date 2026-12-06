@@ -13,6 +13,7 @@ const getProductImg = (p) => {
 
 import API from "../api/axios";
 import { formatPrice } from "../utils/price";
+import { isSameCatalogProduct } from "../utils/productStandardizer";
 import { useNavigate, Link } from "react-router-dom";
 import { FaDownload, FaExternalLinkAlt, FaRobot, FaSyncAlt, FaFileCode, FaCheckCircle } from "react-icons/fa";
 
@@ -34,13 +35,8 @@ const AdminDashboard = () => {
       ]);
 
       const dbProducts = productRes.status === "fulfilled" ? (productRes.value.data.products || []) : [];
-      const existingSlugs = new Set(dbProducts.map((p) => p.slug || p._id));
-      const existingNames = new Set(dbProducts.map((p) => (p.name || "").toLowerCase().trim()).filter(Boolean));
       const missingFallbacks = FALLBACK_PRODUCTS.filter(
-        (fb) =>
-          !existingSlugs.has(fb.slug) &&
-          !existingSlugs.has(fb._id) &&
-          !existingNames.has((fb.name || "").toLowerCase().trim())
+        (fb) => !dbProducts.some((dp) => isSameCatalogProduct(dp, fb))
       );
       const mergedProducts = [...missingFallbacks, ...dbProducts];
 

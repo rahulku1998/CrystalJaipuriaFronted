@@ -7,6 +7,7 @@ import { FaSearch, FaArrowRight, FaTimes, FaFilter, FaSortAmountDown } from "rea
 import { trackSearchNoResults } from "../utils/analytics";
 
 import { FALLBACK_PRODUCTS } from "../data/fallbackData";
+import { isSameCatalogProduct } from "../utils/productStandardizer";
 
 const ITEMS_PER_PAGE = 15;
 
@@ -119,10 +120,10 @@ const Shop = () => {
   const fetchProducts = async () => {
     try {
       setLoading(true);
-      const res = await API.get("/products");
+      const res = await API.get("/products", { skipCache: true });
       const dbList = res.data?.products || res.data || [];
       const missingFallbacks = FALLBACK_PRODUCTS.filter(
-        (fb) => !dbList.some((p) => (p.slug || p._id) === (fb.slug || fb._id))
+        (fb) => !dbList.some((p) => isSameCatalogProduct(p, fb))
       );
       // Prepend missing fallbacks in chronological latest order so new arrivals appear at the top on Page 1
       const mergedList = [...missingFallbacks, ...dbList];

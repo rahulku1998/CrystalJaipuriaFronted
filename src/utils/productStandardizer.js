@@ -1852,3 +1852,19 @@ export const getStandardizedProduct = (product) => {
     stock: (product.stock === 0 || product.stock === "0") ? 0 : (product.stock || 10),
   };
 };
+
+export const normalizeProductBaseName = (s = "") =>
+  String(s)
+    .toLowerCase()
+    .replace(/\([^)]*\)/g, "")
+    .replace(/[^a-z0-9]+/g, " ")
+    .trim();
+
+export const isSameCatalogProduct = (a, b) => {
+  if (!a || !b) return false;
+  if (a._id && b._id && String(a._id) === String(b._id)) return true;
+  if (a.slug && b.slug && String(a.slug).toLowerCase() === String(b.slug).toLowerCase()) return true;
+  const na = normalizeProductBaseName(a.name);
+  const nb = normalizeProductBaseName(b.name);
+  return Boolean(na && nb && na === nb);
+};
