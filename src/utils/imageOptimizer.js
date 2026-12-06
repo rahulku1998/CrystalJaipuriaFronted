@@ -184,7 +184,17 @@ export const getProductImageUrl = (product, index = 0, _width = 800) => {
     .replace(/[^a-z0-9]+/g, "-")
     .replace(/^-|-$/g, "");
 
-  // 2. ALWAYS serve local static WebP for any product with a clean slug
+  // 2. If rawUrl is a live remote URL (e.g. Cloudinary), serve it directly for instant live updates
+  //    unless it's a curated studio-protected product that hasn't been edited recently.
+  if (rawUrl && (rawUrl.startsWith("http://") || rawUrl.startsWith("https://"))) {
+    const modTime = new Date(product.updatedAt || product.createdAt || 0).getTime();
+    const isRecentlyEdited = modTime > new Date("2026-12-05T00:00:00Z").getTime();
+    if (!PROTECTED_STUDIO_SLUGS.has(cleanSlug) || isRecentlyEdited) {
+      return rawUrl;
+    }
+  }
+
+  // 3. Fallback to local static WebP for studio-protected / offline catalog products
   if (cleanSlug) {
     if (index === 0) {
       return `/images/${cleanSlug}.webp`;
