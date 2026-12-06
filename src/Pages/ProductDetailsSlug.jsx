@@ -333,7 +333,8 @@ Hello Crystal Jaipuria, I have a query regarding this product.
             (p) =>
               (p.slug && p.slug.toLowerCase() === cleanSlug) ||
               p._id === cleanSlug ||
-              (p.name && p.name.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "") === cleanSlug)
+              (p.name && p.name.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "") === cleanSlug) ||
+              (fallbackProduct?.name && p.name && p.name.toLowerCase().trim() === fallbackProduct.name.toLowerCase().trim())
           );
           if (found) {
             data = found;

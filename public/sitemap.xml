@@ -156,7 +156,48 @@
     <priority>0.80</priority>
   </url>
 
-  <!-- Dynamic Product Pages (123 Live Products) -->
+  <!-- Dynamic Product Pages (124 Live Products) -->
+  <url>
+    <loc>https://www.crystaljaipuria.com/product/natural-australian-jade-chrysoprase-ganesha-statue-with-arch</loc>
+    <image:image>
+      <image:loc>https://res.cloudinary.com/dd6akzezt/image/upload/v1796547382/products/pl5nw3stnkyw6fu2oll8.webp</image:loc>
+      <image:title>Natural Australian Jade Chrysoprase Ganesha Statue with Arch | Crystal Jaipuria</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://www.crystaljaipuria.com/images/natural-australian-jade-chrysoprase-ganesha-statue-with-arch-2.webp</image:loc>
+      <image:title>Natural Australian Jade Chrysoprase Ganesha Statue with Arch - View 2 | Crystal Jaipuria</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://www.crystaljaipuria.com/images/natural-australian-jade-chrysoprase-ganesha-statue-with-arch-3.webp</image:loc>
+      <image:title>Natural Australian Jade Chrysoprase Ganesha Statue with Arch - View 3 | Crystal Jaipuria</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://www.crystaljaipuria.com/images/natural-australian-jade-chrysoprase-ganesha-statue-with-arch-4.webp</image:loc>
+      <image:title>Natural Australian Jade Chrysoprase Ganesha Statue with Arch - View 4 | Crystal Jaipuria</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://www.crystaljaipuria.com/images/natural-australian-jade-chrysoprase-ganesha-statue-with-arch-5.webp</image:loc>
+      <image:title>Natural Australian Jade Chrysoprase Ganesha Statue with Arch - View 5 | Crystal Jaipuria</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://res.cloudinary.com/dd6akzezt/image/upload/v1796547384/products/rari10aiefalprsiirpi.webp</image:loc>
+      <image:title>Natural Australian Jade Chrysoprase Ganesha Statue with Arch - View 6 | Crystal Jaipuria</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://res.cloudinary.com/dd6akzezt/image/upload/v1796547384/products/kqcqaq475dwzfxat1opr.webp</image:loc>
+      <image:title>Natural Australian Jade Chrysoprase Ganesha Statue with Arch - View 7 | Crystal Jaipuria</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://res.cloudinary.com/dd6akzezt/image/upload/v1796547385/products/fuqayo8dmqtmqvn9ajgl.webp</image:loc>
+      <image:title>Natural Australian Jade Chrysoprase Ganesha Statue with Arch - View 8 | Crystal Jaipuria</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://res.cloudinary.com/dd6akzezt/image/upload/v1796547387/products/mqpxke3kws3ffalz3c6s.png</image:loc>
+      <image:title>Natural Australian Jade Chrysoprase Ganesha Statue with Arch - View 9 | Crystal Jaipuria</image:title>
+    </image:image>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
   <url>
     <loc>https://www.crystaljaipuria.com/product/silver-natural-rose-quartz-stone-shrinath-ji</loc>
     <image:image>

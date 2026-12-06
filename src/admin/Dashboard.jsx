@@ -35,8 +35,12 @@ const AdminDashboard = () => {
 
       const dbProducts = productRes.status === "fulfilled" ? (productRes.value.data.products || []) : [];
       const existingSlugs = new Set(dbProducts.map((p) => p.slug || p._id));
+      const existingNames = new Set(dbProducts.map((p) => (p.name || "").toLowerCase().trim()).filter(Boolean));
       const missingFallbacks = FALLBACK_PRODUCTS.filter(
-        (fb) => !existingSlugs.has(fb.slug) && !existingSlugs.has(fb._id)
+        (fb) =>
+          !existingSlugs.has(fb.slug) &&
+          !existingSlugs.has(fb._id) &&
+          !existingNames.has((fb.name || "").toLowerCase().trim())
       );
       const mergedProducts = [...missingFallbacks, ...dbProducts];
 

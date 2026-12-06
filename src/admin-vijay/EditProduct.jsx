@@ -38,6 +38,7 @@ const EditProduct = () => {
   const [showH1Modal, setShowH1Modal] = useState(false);
   const [generatingDetail, setGeneratingDetail] = useState(false);
   const [isFallbackOnly, setIsFallbackOnly] = useState(false);
+  const [targetDbId, setTargetDbId] = useState(id);
 
   const [form, setForm] = useState({
     name: "",
@@ -162,8 +163,31 @@ const EditProduct = () => {
       }
 
       if (!p) {
-        p = FALLBACK_PRODUCTS.find((fp) => fp._id === id || fp.slug === id);
-        if (p) fromFallback = true;
+        const fbMatch = FALLBACK_PRODUCTS.find((fp) => fp._id === id || fp.slug === id);
+        if (fbMatch) {
+          try {
+            const allRes = await API.get("/products");
+            const allProds = allRes.data?.products || [];
+            const dbMatch = allProds.find(
+              (dp) =>
+                (fbMatch.slug && dp.slug === fbMatch.slug) ||
+                (fbMatch.name && dp.name && dp.name.toLowerCase().trim() === fbMatch.name.toLowerCase().trim())
+            );
+            if (dbMatch) {
+              p = dbMatch;
+              fromFallback = false;
+              setTargetDbId(dbMatch._id);
+            } else {
+              p = fbMatch;
+              fromFallback = true;
+            }
+          } catch {
+            p = fbMatch;
+            fromFallback = true;
+          }
+        }
+      } else {
+        setTargetDbId(p._id || id);
       }
       setIsFallbackOnly(fromFallback);
 
@@ -500,7 +524,7 @@ const EditProduct = () => {
         await API.post("/products", formData);
       } else {
         try {
-          await API.put(`/products/${id}`, formData);
+          await API.put(`/products/${targetDbId}`, formData);
         } catch (putErr) {
           if (putErr.response?.status === 404) {
             if (!galleryChanged) {
