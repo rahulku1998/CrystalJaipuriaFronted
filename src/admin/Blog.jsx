@@ -80,12 +80,19 @@ if (
     }
 
     if (editId) {
-
-      await API.put(`/blogs/${editId}`, data, {
-        headers: {
-          "Content-Type": "multipart/form-data",
-        },
-      });
+      try {
+        await API.put(`/blogs/${editId}`, data, {
+          headers: { "Content-Type": "multipart/form-data" },
+        });
+      } catch (putErr) {
+        if (putErr.response?.status === 404) {
+          await API.post("/blogs", data, {
+            headers: { "Content-Type": "multipart/form-data" },
+          });
+        } else {
+          throw putErr;
+        }
+      }
 
       toast.success("Blog Updated");
 
