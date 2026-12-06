@@ -302,7 +302,7 @@ Hello Crystal Jaipuria, I have a query regarding this product.
 
       // 1. Try DB fetch by slug
       try {
-        const res = await API.get(`/products/slug/${cleanSlug}`);
+        const res = await API.get(`/products/slug/${cleanSlug}`, { skipCache: true });
         const resData = res.data?.product || (res.data?.name ? res.data : null);
         if (resData && (resData.name || resData._id)) {
           data = resData;

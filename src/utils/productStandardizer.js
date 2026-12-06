@@ -1411,17 +1411,14 @@ export const getStandardizedProduct = (product) => {
   // Bulletproof Multi-Image Delivery for Catalog, Fallback & Dynamic Admin Products
   let standardizedImages = [];
 
-  // 1. Bulletproof Image Sanitization: Strictly replace ANY Cloudinary or remote URLs with local static webp
+  // 1. Preserve live remote/Cloudinary URLs from MongoDB so admin image edits go live immediately
   if (Array.isArray(product.images) && product.images.length > 0) {
     standardizedImages = product.images.map((img, idx) => {
-      let raw = typeof img === "string" ? img : (img?.url || img?.secure_url || "");
-      if (slug && (raw.includes("cloudinary") || raw.startsWith("http"))) {
-        raw = idx === 0 ? `/images/${slug}.webp` : `/images/${slug}-${idx + 1}.webp`;
-      }
+      const raw = typeof img === "string" ? img : (img?.url || img?.secure_url || "");
       return {
+        ...(typeof img === "object" ? img : {}),
         url: raw,
         public_id: img?.public_id || `products/${slug || "item"}-${idx + 1}`,
-        ...(typeof img === "object" ? img : {}),
       };
     }).filter((img) => Boolean(img.url));
   }
