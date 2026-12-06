@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { useParams, useNavigate } from "react-router-dom";
-import API from "../api/axios";
+import API, { clearApiCache } from "../api/axios";
 import { FALLBACK_PRODUCTS } from "../data/fallbackData";
 import RichTextEditor from "../Components/RichTextEditor";
 import AIAssistantModal from "../Components/AIAssistantModal";
@@ -517,11 +517,40 @@ const EditProduct = () => {
         formData.set("detail", plainDetail);
       }
 
+      const postOrUpdateExisting = async () => {
+        try {
+          await API.post("/products", formData);
+        } catch (postErr) {
+          const msg =
+            postErr.response?.data?.message ||
+            postErr.response?.data?.error ||
+            postErr.message ||
+            "";
+          if (msg.includes("E11000") || msg.toLowerCase().includes("duplicate key")) {
+            const dupSlug = msg.match(/slug:\s*"([^"]+)"/i)?.[1] || seoImageSlug;
+            const allRes = await API.get("/products", { skipCache: true });
+            const existing = (allRes.data?.products || []).find(
+              (dp) =>
+                dp.slug === dupSlug ||
+                dp.slug === seoImageSlug ||
+                (dp.name || "").toLowerCase().trim() === (form.name || "").toLowerCase().trim()
+            );
+            if (existing?._id) {
+              setTargetDbId(existing._id);
+              setIsFallbackOnly(false);
+              await API.put(`/products/${existing._id}`, formData);
+              return;
+            }
+          }
+          throw postErr;
+        }
+      };
+
       if (isFallbackOnly) {
         // Fallback-only product does not exist in MongoDB yet: create it via POST /products
         if (!formData.get("price")) formData.set("price", "999");
         if (!formData.get("stock")) formData.set("stock", "10");
-        await API.post("/products", formData);
+        await postOrUpdateExisting();
       } else {
         try {
           await API.put(`/products/${targetDbId}`, formData);
@@ -532,13 +561,14 @@ const EditProduct = () => {
             }
             if (!formData.get("price")) formData.set("price", "999");
             if (!formData.get("stock")) formData.set("stock", "10");
-            await API.post("/products", formData);
+            await postOrUpdateExisting();
           } else {
             throw putErr;
           }
         }
       }
 
+      clearApiCache();
       alert("Product & SEO Meta Updated Successfully!");
       navigate("/admin-vijay/dashboard");
     } catch (err) {

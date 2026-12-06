@@ -185,10 +185,14 @@ export const getProductImageUrl = (product, index = 0, _width = 800) => {
     .replace(/^-|-$/g, "");
 
   // 2. If rawUrl is a live remote URL (e.g. Cloudinary), serve it directly for instant live updates
-  //    unless it's a curated studio-protected product that hasn't been edited recently.
+  //    unless it's a curated studio-protected product that hasn't been edited via Admin recently.
   if (rawUrl && (rawUrl.startsWith("http://") || rawUrl.startsWith("https://"))) {
+    const cutoffMs = new Date("2026-12-05T00:00:00Z").getTime();
     const modTime = new Date(product.updatedAt || product.createdAt || 0).getTime();
-    const isRecentlyEdited = modTime > new Date("2026-12-05T00:00:00Z").getTime();
+    const cldVersionMatch = rawUrl.match(/\/v(\d{9,11})\//);
+    const cldTimeMs = cldVersionMatch ? Number(cldVersionMatch[1]) * 1000 : 0;
+    const hasAdminMeta = typeof product.additionalInfo === "string" && product.additionalInfo.includes("CJ_META_JSON");
+    const isRecentlyEdited = modTime > cutoffMs || cldTimeMs > cutoffMs || hasAdminMeta;
     if (!PROTECTED_STUDIO_SLUGS.has(cleanSlug) || isRecentlyEdited) {
       return rawUrl;
     }
