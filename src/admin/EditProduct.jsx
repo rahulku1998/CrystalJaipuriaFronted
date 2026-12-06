@@ -9,6 +9,7 @@ import {
 } from "../utils/productMetadata";
 import { formatAdditionalInfo } from "../utils/productStandardizer";
 import { detectCategoryAndSubCategory } from "../utils/categoryResolver";
+import { compressImageForUpload } from "../utils/imageOptimizer";
 import {
   FaCloudUploadAlt,
   FaTimes,
