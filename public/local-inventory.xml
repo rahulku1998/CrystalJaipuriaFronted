@@ -6,6 +6,33 @@
     <description>Local in-store product inventory for Crystal Jaipuria store in Jaipur.</description>
     <item>
       <g:store_code>11769123335765617743</g:store_code>
+      <g:id>6b152e633618032686f50c2c</g:id>
+      <g:availability>in_stock</g:availability>
+      <g:price>29500.00 INR</g:price>
+      <g:quantity>10</g:quantity>
+      <g:pickup_method>buy</g:pickup_method>
+      <g:pickup_sla>same_day</g:pickup_sla>
+    </item>
+    <item>
+      <g:store_code>11769123335765617743</g:store_code>
+      <g:id>6b1527033618032686f4ea04</g:id>
+      <g:availability>in_stock</g:availability>
+      <g:price>6800.00 INR</g:price>
+      <g:quantity>10</g:quantity>
+      <g:pickup_method>buy</g:pickup_method>
+      <g:pickup_sla>same_day</g:pickup_sla>
+    </item>
+    <item>
+      <g:store_code>11769123335765617743</g:store_code>
+      <g:id>6b1526de3618032686f4e939</g:id>
+      <g:availability>in_stock</g:availability>
+      <g:price>17800.00 INR</g:price>
+      <g:quantity>10</g:quantity>
+      <g:pickup_method>buy</g:pickup_method>
+      <g:pickup_sla>same_day</g:pickup_sla>
+    </item>
+    <item>
+      <g:store_code>11769123335765617743</g:store_code>
       <g:id>6b1525543618032686f4df81</g:id>
       <g:availability>in_stock</g:availability>
       <g:price>8900.00 INR</g:price>

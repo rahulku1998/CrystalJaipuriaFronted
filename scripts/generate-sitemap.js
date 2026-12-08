@@ -338,9 +338,14 @@ const generateSitemap = async () => {
     const cleanProductSlug = (prod.slug || slug || "product").toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
     
     // 100% Valid Google Merchant Center Compliant Image URLs (Clean without query params)
+    // Prefer a clean logo-free primary image where image[0] contains brand/packaging text flagged by GMC
+    const orderedImages = Array.isArray(prod.images) ? [...prod.images] : [];
+    if (slug === "silver-natural-rose-quartz-stone-shrinath-ji" && orderedImages.length > 1) {
+      [orderedImages[0], orderedImages[1]] = [orderedImages[1], orderedImages[0]];
+    }
     let imageMain = "";
-    if (Array.isArray(prod.images) && prod.images.length > 0) {
-      const first = typeof prod.images[0] === "string" ? prod.images[0] : prod.images[0]?.url;
+    if (orderedImages.length > 0) {
+      const first = typeof orderedImages[0] === "string" ? orderedImages[0] : orderedImages[0]?.url;
       if (first) {
         imageMain = first.startsWith("http") ? first : `${BASE_URL}${first.startsWith("/") ? "" : "/"}${first}`;
       }
@@ -414,6 +419,15 @@ const generateSitemap = async () => {
     } else if (titleSlug.includes("rose quartz") || text.includes("rose quartz")) {
       material = "Natural Rose Quartz";
       color = "Pink";
+    } else if (titleSlug.includes("milky quartz") || text.includes("milky quartz")) {
+      material = "Natural Milky Quartz";
+      color = "Milky White";
+    } else if (titleSlug.includes("lepidolite") || text.includes("lepidolite")) {
+      material = "Natural Lepidolite";
+      color = "Lavender Purple";
+    } else if (titleSlug.includes("black obsidian") || titleSlug.includes("obsidian") || text.includes("obsidian")) {
+      material = "Natural Black Obsidian";
+      color = "Black";
     } else if (titleSlug.includes("lapis lazuli") || text.includes("lapis lazuli") || titleSlug.includes("lapis")) {
       material = "Natural Lapis Lazuli";
       color = "Royal Blue";
@@ -443,7 +457,7 @@ const generateSitemap = async () => {
       color = "Clear";
     }
 
-    // Weight extraction (e.g. "500 g", "1.8 kg", "60 g")
+    // Weight extraction (e.g. "500 g", "1.8 kg", "60 g", or carat fallback)
     let shippingWeight = "";
     const weightStr = String(prod.weight || "");
     if (weightStr && weightStr !== "N/A") {
@@ -452,6 +466,12 @@ const generateSitemap = async () => {
         const num = wMatch[1];
         const unit = wMatch[3].toLowerCase().startsWith("k") ? "kg" : "g";
         shippingWeight = `${num} ${unit}`;
+      } else {
+        const cMatch = weightStr.match(/(\d+(\.\d+)?)\s*(carat|carats|ct)/i);
+        if (cMatch) {
+          const grams = Math.max(1, Math.round(Number(cMatch[1]) * 0.2));
+          shippingWeight = `${grams} g`;
+        }
       }
     }
 
@@ -608,6 +628,12 @@ const generateSitemap = async () => {
     };
 
     let feedDesc = CUSTOM_FEED_DESCS[slug] || cleanDesc || prod.name;
+    // Correct mismatched gemstone template copy (e.g. Yellow Jade / Green Aventurine labeled as Green Jade)
+    if (material !== "Natural Green Jade") {
+      feedDesc = feedDesc
+        .replace(/100%\s*Natural Green Jade\s*\(Nephrite\s*\/\s*Columbian Jadeite\)/gi, `100% ${material}`)
+        .replace(/Natural Green Jade\s*\(Nephrite\s*\/\s*Columbian Jadeite\)/gi, material);
+    }
     // Enrich short descriptions (< 320 chars) so GMC "Update descriptions for Statues & Figurines" resolves
     if (feedDesc.length < 320) {
       const specsSuffix = [
@@ -616,6 +642,13 @@ const generateSitemap = async () => {
       ].filter(Boolean).join(", ");
       const extraText = ` Sculpted from 100% earth-mined ${material} by hereditary master artisans at Crystal Jaipuria, Jaipur (Est. 1989)${specsSuffix ? ` (${specsSuffix})` : ""}. Ideal for home mandir, Vastu decor, and auspicious gifting. Ships worldwide with 5-layer shockproof packaging and a 7-day replacement guarantee.`;
       feedDesc = (feedDesc.replace(/\.+$/, "") + "." + extraText).slice(0, 950);
+    }
+    // Ensure explicit Material detail is present in description for GMC Statues & Figurines quality checks
+    if (!/\bMaterial\s*:/i.test(feedDesc)) {
+      const matNote = ` Material: 100% Earth-Mined ${material} Gemstone.`;
+      if (feedDesc.length + matNote.length <= 980) {
+        feedDesc = feedDesc.replace(/\.+$/, "") + "." + matNote;
+      }
     }
 
     // Sanitize words that trigger Google Merchant Center's false-positive "Healthcare / Unapproved supplements" filter
@@ -645,9 +678,9 @@ const generateSitemap = async () => {
         gmcAdditionalImages.push(`${BASE_URL}/images/${cleanProductSlug}-${i}.webp`);
       }
     }
-    if (Array.isArray(prod.images)) {
-      for (let i = 1; i < prod.images.length; i++) {
-        const raw = typeof prod.images[i] === "string" ? prod.images[i] : (prod.images[i]?.url || "");
+    if (orderedImages.length > 1) {
+      for (let i = 1; i < orderedImages.length; i++) {
+        const raw = typeof orderedImages[i] === "string" ? orderedImages[i] : (orderedImages[i]?.url || "");
         if (raw) {
           const fullUrl = raw.startsWith("http") ? raw : `${BASE_URL}${raw.startsWith("/") ? "" : "/"}${raw}`;
           if (fullUrl !== imageMain && !gmcAdditionalImages.includes(fullUrl)) {
@@ -688,7 +721,6 @@ const generateSitemap = async () => {
     gmcXml += `        <g:attribute_name>Certification</g:attribute_name>\n`;
     gmcXml += `        <g:attribute_value>100% Earth-Mined Natural Gemstone</g:attribute_value>\n`;
     gmcXml += `      </g:product_detail>\n`;
-    gmcXml += `      <g:return_policy_label>Free 7-Day Replacement</g:return_policy_label>\n`;
     if (size) {
       gmcXml += `      <g:size>${size}</g:size>\n`;
     }
